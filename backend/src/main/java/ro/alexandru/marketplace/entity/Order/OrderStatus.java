@@ -1,4 +1,4 @@
-package ro.alexandru.marketplace.entity;
+package ro.alexandru.marketplace.entity.Order;
 
 public enum OrderStatus {
     PLACED,

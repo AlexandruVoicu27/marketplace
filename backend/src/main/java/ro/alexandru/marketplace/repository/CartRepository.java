@@ -1,7 +1,7 @@
 package ro.alexandru.marketplace.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import ro.alexandru.marketplace.entity.Cart;
+import ro.alexandru.marketplace.entity.Cart.Cart;
 
 import java.util.Optional;
 

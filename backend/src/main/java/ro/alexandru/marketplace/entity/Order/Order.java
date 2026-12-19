@@ -1,10 +1,11 @@
-package ro.alexandru.marketplace.entity;
+package ro.alexandru.marketplace.entity.Order;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
+import ro.alexandru.marketplace.entity.User;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

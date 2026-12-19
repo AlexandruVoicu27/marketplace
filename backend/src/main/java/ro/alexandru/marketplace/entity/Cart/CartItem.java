@@ -1,9 +1,10 @@
-package ro.alexandru.marketplace.entity;
+package ro.alexandru.marketplace.entity.Cart;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import ro.alexandru.marketplace.entity.Product;
 
 @Entity
 @Getter

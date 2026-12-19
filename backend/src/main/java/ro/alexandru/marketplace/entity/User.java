@@ -32,6 +32,8 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
+    private boolean sellerRequest=false;
+
     private boolean enabled = true;   //so that admin can block a user
 
     @CreationTimestamp
