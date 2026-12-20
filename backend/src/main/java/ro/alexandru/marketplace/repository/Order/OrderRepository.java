@@ -1,4 +1,4 @@
-package ro.alexandru.marketplace.repository;
+package ro.alexandru.marketplace.repository.Order;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import ro.alexandru.marketplace.entity.Order.Order;

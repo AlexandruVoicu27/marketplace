@@ -1,4 +1,4 @@
-package ro.alexandru.marketplace.repository;
+package ro.alexandru.marketplace.repository.Cart;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import ro.alexandru.marketplace.entity.Cart.Cart;
