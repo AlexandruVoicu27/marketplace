@@ -20,9 +20,10 @@ public class CategoryController {
     public List<CategoryResponse> getAll() {
         return categoryService.getAll();
     }
+
+    //afiseaza o categorie dupa id
     @GetMapping("/api/categories/{id}")
-    public CategoryResponse getById (@PathVariable Long id)
-    {
+    public CategoryResponse getById(@PathVariable Long id) {
         return categoryService.getById(id);
     }
 
@@ -33,7 +34,6 @@ public class CategoryController {
         return categoryService.create(request);
     }
 
-    //updateaza categoria dupa id
     //updateaza categoria dupa id
     @PutMapping("/api/admin/categories/{id}")
     public CategoryResponse update(@PathVariable Long id, @RequestBody CategoryRequest request) {
