@@ -10,11 +10,10 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import ro.alexandru.marketplace.dto.Auth.LoginRequest;
 import ro.alexandru.marketplace.dto.Auth.RegisterRequest;
 import ro.alexandru.marketplace.dto.Auth.UserResponse;
-import ro.alexandru.marketplace.security.AuthService;
+import ro.alexandru.marketplace.service.AuthService;
 
 @RestController
 @RequestMapping("/api/auth")

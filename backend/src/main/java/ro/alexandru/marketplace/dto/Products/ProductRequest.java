@@ -1,12 +1,28 @@
 package ro.alexandru.marketplace.dto.Products;
 
+import jakarta.validation.constraints.*;
+
 import java.math.BigDecimal;
 
 public record ProductRequest(
+        @NotBlank(message = "Name is required")
+        @Size(max = 255, message = "Name can have at most 255 characters")
         String name,
+
+        @Size(max = 2000, message = "Description can have at most 2000 characters")
         String description,
+
+        @NotNull(message = "Price is required")
+        @DecimalMin(value = "0.01", message = "Price must be at least 0.01")
+        @Digits(integer = 8, fraction = 2, message = "Price can have at most 8 digits and 2 decimals")
         BigDecimal price,
-        int stock,
+
+        @NotNull(message = "Stock is required")
+        @PositiveOrZero(message = "Stock cannot be negative")
+        Integer stock,
+
         String imageUrl,
+
+        @NotNull(message = "Category is required")
         Long categoryId) {
 }

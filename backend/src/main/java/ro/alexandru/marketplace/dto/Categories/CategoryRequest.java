@@ -1,6 +1,5 @@
 package ro.alexandru.marketplace.dto.Categories;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

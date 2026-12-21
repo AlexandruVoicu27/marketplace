@@ -1,4 +1,4 @@
-package ro.alexandru.marketplace.security;
+package ro.alexandru.marketplace.service;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -43,7 +43,7 @@ public class AuthService {
         User user= new User();
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.password())); //hashuieste parola
-        user.setFullName(request.fullName());
+        user.setFullName(request.fullName().trim());
         user.setRole(Role.BUYER);
         user.setSellerRequest(Boolean.TRUE.equals(request.wantsToSell())); //adminul decide din dashboardul lui
         return UserResponse.from(userRepository.save(user));

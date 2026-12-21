@@ -49,7 +49,6 @@ public class CategoryService {
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = findOrThrow(id);
 
-        boolean nameChanged = !category.getName().equals(request.name());
         if (categoryRepository.existsByNameAndIdNot(request.name(), id))  {
             throw new BadRequestException("Category '" + request.name() + "' already exists");
         }
@@ -57,7 +56,7 @@ public class CategoryService {
         category.setName(request.name());
         category.setDescription(request.description());
 
-        return CategoryResponse.from(category);   // no save() needed, see below
+        return CategoryResponse.from(category);   // no save() needed: the transaction saves the change
     }
 
     @Transactional

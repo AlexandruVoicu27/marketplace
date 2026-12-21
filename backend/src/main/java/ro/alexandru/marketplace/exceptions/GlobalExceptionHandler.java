@@ -1,5 +1,6 @@
 package ro.alexandru.marketplace.exceptions;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.DisabledException;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import ro.alexandru.marketplace.dto.Errors.ErrorResponse;
 
-import java.util.stream.Collectors;import org.springframework.dao.DataIntegrityViolationException;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -62,5 +63,11 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleDataIntegrity(DataIntegrityViolationException ex) {
         // the database refused the save, e.g. two requests created the same email at the same moment
         return ErrorResponse.of(400, "This data conflicts with existing data");
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ErrorResponse handleForbidden(ForbiddenException ex) {
+        return ErrorResponse.of(403, ex.getMessage());
     }
 }
