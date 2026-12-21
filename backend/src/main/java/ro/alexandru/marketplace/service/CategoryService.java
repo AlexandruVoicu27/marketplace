@@ -20,7 +20,7 @@ public class CategoryService {
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
 
-    @Transactional(readOnly = true)     //anything that it s done to the database is counted as 1
+    @Transactional(readOnly = true)     //anything that is done to the database is counted as 1
     public List<CategoryResponse> getAll() {
         return categoryRepository.findAll().stream()
                 .map(CategoryResponse::from)
@@ -50,7 +50,7 @@ public class CategoryService {
         Category category = findOrThrow(id);
 
         boolean nameChanged = !category.getName().equals(request.name());
-        if (nameChanged && categoryRepository.existsByName(request.name())) {
+        if (categoryRepository.existsByNameAndIdNot(request.name(), id))  {
             throw new BadRequestException("Category '" + request.name() + "' already exists");
         }
 

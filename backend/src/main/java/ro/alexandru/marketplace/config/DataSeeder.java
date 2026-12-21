@@ -1,6 +1,7 @@
 package ro.alexandru.marketplace.config;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -15,6 +16,9 @@ public class DataSeeder implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    @Value("${app.admin.password}")     // reads ADMIN_PASSWORD through application.properties
+    private String adminPassword;
+
 
     @Override
     @Transactional
@@ -25,7 +29,7 @@ public class DataSeeder implements CommandLineRunner {
 
         User admin = new User();
         admin.setEmail("admin@marketplace.ro");
-        admin.setPassword(passwordEncoder.encode("admin123"));   // stored hashed, never plain
+        admin.setPassword(passwordEncoder.encode(adminPassword));   // stored hashed, never plain
         admin.setFullName("Administrator");
         admin.setRole(Role.ADMIN);
         userRepository.save(admin);

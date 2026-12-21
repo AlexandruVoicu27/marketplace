@@ -33,3 +33,6 @@ build/
 .vscode/
 
 .claude
+
+### Personal notes and PDFs (local only) ###
+/docs/

@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 public class Product {
 
     @Id  //primary key
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //genereaza databaseul id ul
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //databaseul genereaza id-ul
     private Long id;
 
     @Column(nullable = false)

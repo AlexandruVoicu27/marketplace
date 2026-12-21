@@ -34,24 +34,32 @@ public class AuthService {
     @Transactional
     public UserResponse register(RegisterRequest request)
     {
-        if(userRepository.existsByEmail(request.email()))
+        String email= request.email().trim();
+
+        if(userRepository.existsByEmail(email))
         {
             throw new BadRequestException("Email already in use!!!");
         }
         User user= new User();
-        user.setEmail(request.email());
-        user.setPassword(passwordEncoder.encode(request.password())); //hashioeste parola
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(request.password())); //hashuieste parola
         user.setFullName(request.fullName());
         user.setRole(Role.BUYER);
-        user.setSellerRequest(request.wantsToSell()); //adminul decide din dashboardul lui
+        user.setSellerRequest(Boolean.TRUE.equals(request.wantsToSell())); //adminul decide din dashboardul lui
         return UserResponse.from(userRepository.save(user));
     }
 
     public UserResponse login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         // Spring verifica mail si parola
 
+        String email=request.email().trim();
+
         Authentication authentication = authenticationManager.authenticate(
-                UsernamePasswordAuthenticationToken.unauthenticated(request.email(), request.password()));
+                UsernamePasswordAuthenticationToken.unauthenticated(email, request.password()));
+
+        if (httpRequest.getSession(false) != null) {
+            httpRequest.changeSessionId();
+        }
 
         // 2. tine minte loginul
         SecurityContext context = SecurityContextHolder.createEmptyContext();
@@ -60,7 +68,7 @@ public class AuthService {
         securityContextRepository.saveContext(context, httpRequest, httpResponse);
 
 
-        return me(request.email());
+        return me(email);
     }
 
     @Transactional(readOnly = true)

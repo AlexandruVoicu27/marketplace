@@ -2,6 +2,7 @@ package ro.alexandru.marketplace.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
@@ -25,13 +26,13 @@ public class AuthController {
     //creeaza cont nou (mereu BUYER)
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponse register(@RequestBody RegisterRequest request) {
+    public UserResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
     }
 
     //verifica emailul si parola si salveaza loginul in sesiune
     @PostMapping("/login")
-    public UserResponse login(@RequestBody LoginRequest request,
+    public UserResponse login(@Valid @RequestBody LoginRequest request,
                               HttpServletRequest httpRequest,
                               HttpServletResponse httpResponse) {
         return authService.login(request, httpRequest, httpResponse);
@@ -40,9 +41,6 @@ public class AuthController {
     //cine este logat acum
     @GetMapping("/me")
     public UserResponse me(@AuthenticationPrincipal UserDetails principal) {
-        if (principal == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not logged in");
-        }
         return authService.me(principal.getUsername());   // username = emailul
     }
 
