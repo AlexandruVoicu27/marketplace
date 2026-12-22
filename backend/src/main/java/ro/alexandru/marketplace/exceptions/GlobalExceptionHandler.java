@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import ro.alexandru.marketplace.dto.Errors.ErrorResponse;
 
 import java.util.stream.Collectors;
@@ -70,4 +71,12 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleForbidden(ForbiddenException ex) {
         return ErrorResponse.of(403, ex.getMessage());
     }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        // e.g. /api/products?page=abc  or  /api/products/xyz
+        return ErrorResponse.of(400, "Parameter '" + ex.getName() + "' has an invalid value");
+    }
+
 }

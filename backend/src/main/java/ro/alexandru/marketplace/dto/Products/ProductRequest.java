@@ -21,6 +21,7 @@ public record ProductRequest(
         @PositiveOrZero(message = "Stock cannot be negative")
         Integer stock,
 
+        @Size(max = 255, message = "Image URL can have at most 255 characters")
         String imageUrl,
 
         @NotNull(message = "Category is required")
