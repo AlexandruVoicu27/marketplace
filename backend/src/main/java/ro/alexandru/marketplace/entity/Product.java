@@ -19,6 +19,9 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY) //databaseul genereaza id-ul
     private Long id;
 
+    @Version //so that 2 buyes cannot take that same iterm, problems if its only 1 left
+    private long version;
+
     @Column(nullable = false)
     private String name;
 

@@ -17,7 +17,7 @@ public class CartItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Integer quantity;
+    private int quantity;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)   // many items -> one cart
     @JoinColumn(name = "cart_id")

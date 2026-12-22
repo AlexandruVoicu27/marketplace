@@ -1,5 +1,6 @@
 package ro.alexandru.marketplace.exceptions;
 
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -77,6 +78,13 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         // e.g. /api/products?page=abc  or  /api/products/xyz
         return ErrorResponse.of(400, "Parameter '" + ex.getName() + "' has an invalid value");
+    }
+
+    @ExceptionHandler(ConcurrencyFailureException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleConcurrency(ConcurrencyFailureException ex) {
+        // two requests changed the same product at the same moment (see @Version on Product)
+        return ErrorResponse.of(409, "Someone else changed this at the same time, please try again");
     }
 
 }
