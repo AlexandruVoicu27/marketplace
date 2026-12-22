@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/seller/**").hasRole("SELLER")
-                        .requestMatchers("/api/cart/**", "/api/orders/**").hasRole("BUYER")
+                        .requestMatchers("/api/cart/**", "/api/orders/**").hasAnyRole("BUYER","SELLER") //So that the buyer and the seller can buy as well
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((req, res, e) -> writeError(res, 401, "You must be logged in"))
