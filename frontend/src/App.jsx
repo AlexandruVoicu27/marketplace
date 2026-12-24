@@ -4,12 +4,14 @@ import Header from './components/Header.jsx'
 import RequireLogin from './components/RequireLogin.jsx'
 import CartPage from './pages/CartPage.jsx'
 import CatalogPage from './pages/CatalogPage.jsx'
+import CheckEmailPage from './pages/CheckEmailPage.jsx'
 import CheckoutPage from './pages/CheckoutPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import VerifyEmailPage from './pages/VerifyEmailPage.jsx'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage.jsx'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx'
 import AdminOrdersPage from './pages/admin/AdminOrdersPage.jsx'
@@ -42,6 +44,8 @@ export default function App() {
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/check-email" element={<CheckEmailPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/cart" element={<RequireLogin><CartPage /></RequireLogin>} />
         <Route path="/checkout" element={<RequireLogin><CheckoutPage /></RequireLogin>} />
         <Route path="/orders" element={<RequireLogin><OrdersPage /></RequireLogin>} />

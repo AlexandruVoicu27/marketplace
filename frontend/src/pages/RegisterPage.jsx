@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { rememberSent } from '../emailLink.js'
 import { useShop } from '../ShopContext.jsx'
 
 export default function RegisterPage() {
@@ -10,28 +11,19 @@ export default function RegisterPage() {
   const [saving, setSaving] = useState(false)
 
   if (loading) return null
-  // "saving": we are logged in, but handleSubmit still has to choose the next page
-  if (user && !saving) return <Navigate to="/" replace />
+  if (user) return <Navigate to="/" replace />
 
   async function handleSubmit(event) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
+    const email = data.get('email').trim()
     const wantsToSell = data.get('wantsToSell') === 'on'
     setError('')
     setSaving(true)
     try {
-      await register({
-        fullName: data.get('fullName').trim(),
-        email: data.get('email').trim(),
-        password: data.get('password'),
-        wantsToSell,
-      })
-      navigate(wantsToSell ? '/' : location.state?.from ?? '/', {
-        replace: true,
-        state: wantsToSell
-          ? { notice: 'Your account is ready. You can sell as soon as the admin approves your request.' }
-          : null,
-      })
+      await register({ fullName: data.get('fullName').trim(), email, password: data.get('password'), wantsToSell })
+      rememberSent(email)
+      navigate('/check-email', { replace: true, state: { email, wantsToSell, from: location.state?.from } })
     } catch (e) {
       setError(e.message)
       setSaving(false)
@@ -54,7 +46,7 @@ export default function RegisterPage() {
           </label>
           <label className="checkbox"><input type="checkbox" name="wantsToSell" /> I also want to sell products</label>
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="button" disabled={saving}>Create account</button>
+          <button className="button" disabled={saving}>{saving ? 'Creating account…' : 'Create account'}</button>
         </form>
         <p>Already have an account? <Link to="/login" state={location.state} className="text-link">Log in</Link></p>
       </div>

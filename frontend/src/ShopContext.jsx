@@ -55,8 +55,8 @@ export function ShopProvider({ children }) {
   }
 
   async function register(form) {
+    // no login here: the backend refuses it until the link from the email is opened
     await api('/auth/register', { method: 'POST', body: form })
-    await login(form.email, form.password)   // the backend doesn't log us in after register
   }
 
   async function logout() {

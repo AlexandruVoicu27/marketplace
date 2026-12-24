@@ -1,12 +1,13 @@
 // The only file that talks to the backend.
 // Usage: await api('/cart/items', { method: 'POST', body: { productId: 1, quantity: 2 } })
 export async function api(path, { method = 'GET', body } = {}) {
+  const isFile = body instanceof FormData   // a photo; the browser writes the Content-Type itself
   let response
   try {
     response = await fetch('/api' + path, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : {},
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body && !isFile ? { 'Content-Type': 'application/json' } : {},
+      body: body && !isFile ? JSON.stringify(body) : body,
     })
   } catch {
     throw new ApiError(0, "Can't reach the server. Check your connection and try again.")

@@ -1,9 +1,10 @@
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useShop } from '../ShopContext.jsx'
 import Icon from './Icon.jsx'
+import LogoutButton from './LogoutButton.jsx'
 
 export default function Header() {
-  const { user, cart, categories, loading, logout } = useShop()
+  const { user, cart, categories, loading } = useShop()
   const navigate = useNavigate()
   const location = useLocation()
   const [params] = useSearchParams()
@@ -15,15 +16,6 @@ export default function Header() {
     event.preventDefault()
     const text = new FormData(event.currentTarget).get('search').trim()
     navigate(text ? '/?search=' + encodeURIComponent(text) : '/')
-  }
-
-  async function handleLogout() {
-    navigate('/')   // first leave pages like /orders, which would send a guest to the login page
-    try {
-      await logout()
-    } catch (error) {
-      alert(error.message)
-    }
   }
 
   return (
@@ -43,7 +35,7 @@ export default function Header() {
               <>
                 <span className="account-item">
                   <Icon name="user" size={24} />
-                  <span><b>{user.fullName}</b><button type="button" className="link-button" onClick={handleLogout}>Log out</button></span>
+                  <span><b>{user.fullName}</b><LogoutButton /></span>
                 </span>
                 {isAdmin && <Link to="/admin" className="account-item"><Icon name="chart" size={24} /><b>Admin</b></Link>}
                 {user.role === 'SELLER' && <Link to="/seller" className="account-item"><Icon name="shop" size={24} /><b>My shop</b></Link>}

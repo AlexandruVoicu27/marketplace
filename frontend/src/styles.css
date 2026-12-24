@@ -62,6 +62,17 @@ button:disabled { cursor: default; }
 .notice { margin-bottom: 20px; padding: 14px 18px; border-radius: 10px; background: #d9efe6; color: #0c4a34; font-weight: 600; }
 .empty { padding: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font-size: 20px; }
 
+.error-link { text-decoration: underline; text-underline-offset: 3px; }
+
+/* a small window above the page */
+.dialog { width: min(420px, calc(100vw - 28px)); padding: 26px; border: 0; border-radius: 14px; color: var(--ink); white-space: normal; }
+.dialog::backdrop { background: rgb(8 60 66 / 0.55); }
+.dialog h2 { margin-bottom: 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.dialog p { font-size: 16px; }
+.dialog .error { margin-top: 14px; font-size: 14px; }
+.dialog-buttons { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.dialog-buttons .button { flex: 1 1 150px; }
+
 /* ---------- header ---------- */
 .topbar { background: #fff; }
 .topbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-top: 14px; padding-bottom: 14px; }
@@ -158,6 +169,26 @@ button:disabled { cursor: default; }
 .form .checkbox { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; }
 .checkbox input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
 .form .button { min-height: 50px; font-size: 16px; }
+
+/* ---------- confirm your email ---------- */
+.email-page { display: flex; flex-direction: column; gap: 14px; }
+.email-page h1 { margin: 10px 0 0; }
+.email-page > p { overflow-wrap: anywhere; }
+.email-page .button { min-height: 50px; font-size: 16px; }
+.email-sent { color: #1b6b47; font-weight: 600; }
+.email-sent:empty { display: none; }
+.email-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+.letter { position: relative; min-height: 190px; padding: 88px 24px 26px; display: flex; align-items: flex-end; border-radius: 6px; background: #dcebea; }
+.letter-address { max-width: 100%; color: var(--brand); font-size: 19px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.letter-address i { display: block; width: 170px; height: 8px; margin-top: 10px; border-radius: 4px; background: #a9cbc9; }
+.letter-address i:nth-child(2) { width: 210px; }
+.letter-address i:nth-child(3) { width: 120px; }
+.stamp { position: absolute; top: 16px; right: 16px; padding: 8px 5px; display: flex; border: 5px dotted #dcebea; background: #fff; }   /* the dots cut the edge like a real stamp */
+.postmark { position: absolute; top: 18px; right: 76px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; rotate: -10deg; animation: postmark 0.35s ease-out; }
+.postmark-check { stroke-width: 6; }
+@keyframes postmark { from { opacity: 0; scale: 1.5; } }
+@media (prefers-reduced-motion: reduce) { .postmark { animation: none; } }
 
 /* ---------- cart ---------- */
 .cart { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
@@ -315,6 +346,19 @@ button:disabled { cursor: default; }
 .form select { width: 100%; height: 48px; padding: 0 10px; border: 1px solid #8b999b; border-radius: 8px; background: #fff; font-size: 16px; font-weight: 400; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: end; }
 .form-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.photo-field { display: flex; flex-direction: column; gap: 6px; }
+.photo-field label { margin-top: 8px; }
+.photo-title { font-size: 15px; font-weight: 600; }
+.drop-area { min-height: 190px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 28px; border: 2px dashed #8b999b; border-radius: 10px; background: #f7f9f9; }
+.drop-area-full { justify-content: flex-start; border-style: solid; border-color: var(--line); background: #fff; }
+.drop-area-over { border-style: solid; border-color: var(--brand); background: #dcebea; box-shadow: 0 0 0 4px var(--yellow); }
+.drop-photo { flex: none; width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; }
+.drop-photo img { width: 100%; height: 100%; object-fit: contain; }
+.drop-side { flex: 0 1 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.drop-area-full .drop-side { flex: 1 1 210px; align-items: flex-start; text-align: left; }
+.drop-text { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.drop-area-full .drop-text { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.drop-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .preview h2 { margin-bottom: 12px; }
 .preview h3 { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
 .preview .card:hover { border-color: var(--line); }
