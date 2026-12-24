@@ -17,6 +17,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByActiveTrue();              //afisam doar produsele valabile
     List<Product> findBySellerId(Long sellerId);//afisam produsele sellerului
 
+    long countByActiveTrue();                      //cate produse sunt la vanzare
+
     boolean existsByCategoryId(Long categoryId);  // o categorie care are produse nu poate fi stearsa
 
     // the seller's own products, newest first, hidden ones included;

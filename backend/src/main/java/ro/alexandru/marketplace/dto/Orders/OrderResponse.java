@@ -2,6 +2,7 @@ package ro.alexandru.marketplace.dto.Orders;
 
 import ro.alexandru.marketplace.entity.Order.Order;
 import ro.alexandru.marketplace.entity.Order.OrderStatus;
+import ro.alexandru.marketplace.entity.Order.PaymentMethod;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -13,6 +14,7 @@ public record OrderResponse(
         OrderStatus status,
         BigDecimal totalPrice,
         String shippingAddress,
+        PaymentMethod paymentMethod,
         LocalDateTime createdAt,
         Long buyerId,
         String buyerName,        // useful in the admin's order list
@@ -29,6 +31,7 @@ public record OrderResponse(
                 order.getStatus(),
                 order.getTotalPrice(),
                 order.getShippingAddress(),
+                order.getPaymentMethod(),
                 order.getCreatedAt(),
                 order.getBuyer().getId(),
                 order.getBuyer().getFullName(),

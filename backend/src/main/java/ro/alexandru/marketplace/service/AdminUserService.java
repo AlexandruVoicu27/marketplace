@@ -3,6 +3,7 @@ package ro.alexandru.marketplace.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ro.alexandru.marketplace.dto.Auth.AdminUserResponse;
 import ro.alexandru.marketplace.dto.Auth.UserResponse;
 import ro.alexandru.marketplace.entity.Role;
 import ro.alexandru.marketplace.entity.User;
@@ -42,6 +43,27 @@ public class AdminUserService {
         User user = findPendingRequest(id);
         user.setSellerRequest(false);      // stays BUYER
         return UserResponse.from(user);
+    }
+
+    // all the accounts, newest first
+    @Transactional(readOnly = true)
+    public List<AdminUserResponse> getUsers() {
+        return userRepository.findAllByOrderByCreatedAtDesc().stream()
+                .map(AdminUserResponse::from)
+                .toList();
+    }
+
+    // enabled = false: the user can't log in anymore, and if they are logged in, they can't buy or sell
+    @Transactional
+    public AdminUserResponse setEnabled(Long id, boolean enabled) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User " + id + " not found"));
+        if (user.getRole() == Role.ADMIN) {
+            throw new BadRequestException("An admin account can't be blocked");   // nobody could unblock it
+        }
+        user.setEnabled(enabled);
+        userCache.evict(user.getEmail());
+        return AdminUserResponse.from(user);
     }
 
     private User findPendingRequest(Long id) {

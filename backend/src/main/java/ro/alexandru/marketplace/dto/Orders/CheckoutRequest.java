@@ -1,13 +1,19 @@
 package ro.alexandru.marketplace.dto.Orders;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import ro.alexandru.marketplace.entity.Order.PaymentMethod;
 
-// POST /api/orders/checkout  ->  { "shippingAddress": "Str. Exemplu 1, Cluj-Napoca" }
+// POST /api/orders/checkout
+// { "address": { "fullName": "Ana Marin", "phone": "0712345678", "county": "Cluj", "city": "Cluj-Napoca",
+//                "street": "Strada Lalelelor", "number": "12" }, "paymentMethod": "CASH_ON_DELIVERY" }
 // the products come from the buyer's cart, not from this request
 public record CheckoutRequest(
 
-        @NotBlank(message = "Shipping address is required")
-        @Size(max = 255, message = "Shipping address can have at most 255 characters")
-        String shippingAddress
+        @NotNull(message = "Address is required")
+        @Valid      // without it, the rules inside AddressRequest are not checked
+        AddressRequest address,
+
+        @NotNull(message = "Payment method is required")
+        PaymentMethod paymentMethod
 ) {}

@@ -2,6 +2,7 @@ package ro.alexandru.marketplace.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import ro.alexandru.marketplace.dto.Auth.AdminUserResponse;
 import ro.alexandru.marketplace.dto.Auth.UserResponse;
 import ro.alexandru.marketplace.service.AdminUserService;
 
@@ -18,6 +19,24 @@ public class AdminUserController {
     @GetMapping("/seller-requests")
     public List<UserResponse> getSellerRequests() {
         return adminUserService.getSellerRequests();
+    }
+
+    //toti userii
+    @GetMapping("/users")
+    public List<AdminUserResponse> getUsers() {
+        return adminUserService.getUsers();
+    }
+
+    //blocheaza contul
+    @PutMapping("/users/{id}/block")
+    public AdminUserResponse block(@PathVariable Long id) {
+        return adminUserService.setEnabled(id, false);
+    }
+
+    //deblocheaza contul
+    @PutMapping("/users/{id}/unblock")
+    public AdminUserResponse unblock(@PathVariable Long id) {
+        return adminUserService.setEnabled(id, true);
     }
 
     //aproba: userul devine SELLER

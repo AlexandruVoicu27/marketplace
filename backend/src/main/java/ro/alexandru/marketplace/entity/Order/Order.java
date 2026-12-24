@@ -23,8 +23,19 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Version //so that an order can't be shipped and canceled at the same moment
+    private long version;
+
     @Column(nullable = false)
-    private String shippingAddress;
+    private String shippingAddress;      // the whole address in one text, to show it
+
+    @Embedded
+    private DeliveryAddress deliveryAddress;      // the same address, each part in its own column
+
+    // varchar, so that a new payment method can be added later without changing the column
+    @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "varchar(30)")
+    private PaymentMethod paymentMethod;      // null for the orders placed before it existed
 
     @Column(nullable = false, precision = 10, scale = 2)  // max 99999999.99
     private BigDecimal totalPrice;

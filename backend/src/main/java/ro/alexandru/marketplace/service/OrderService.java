@@ -1,13 +1,18 @@
 package ro.alexandru.marketplace.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.alexandru.marketplace.cache.CachedUser;
+import ro.alexandru.marketplace.dto.Common.PageResponse;
 import ro.alexandru.marketplace.dto.Orders.CheckoutRequest;
 import ro.alexandru.marketplace.dto.Orders.OrderResponse;
 import ro.alexandru.marketplace.entity.Cart.Cart;
 import ro.alexandru.marketplace.entity.Cart.CartItem;
+import ro.alexandru.marketplace.entity.Order.DeliveryAddress;
 import ro.alexandru.marketplace.entity.Order.Order;
 import ro.alexandru.marketplace.entity.Order.OrderItem;
 import ro.alexandru.marketplace.entity.Order.OrderStatus;
@@ -42,7 +47,11 @@ public class OrderService {
 
         Order order = new Order();                 // status starts as PLACED
         order.setBuyer(userRepository.getReferenceById(user.id()));
-        order.setShippingAddress(request.shippingAddress().trim());
+
+        DeliveryAddress address = request.address().toDeliveryAddress();
+        order.setDeliveryAddress(address);
+        order.setShippingAddress(address.toText());
+        order.setPaymentMethod(request.paymentMethod());
 
         BigDecimal total = BigDecimal.ZERO;
         for (CartItem cartItem : cart.getItems()) {
@@ -98,12 +107,50 @@ public class OrderService {
             throw new BadRequestException("Only a PLACED order can be canceled, this one is " + order.getStatus());
         }
 
+        putBackInStock(order);
+        order.setStatus(OrderStatus.CANCELED);
+        return OrderResponse.from(order);
+    }
+
+    // for the admin: everybody's orders, newest first; status is optional (null = all of them)
+    @Transactional(readOnly = true)
+    public PageResponse<OrderResponse> getAllOrders(OrderStatus status, int page, int size) {
+        PageRequest pageRequest = PageRequest.of(Math.max(page, 0), Math.clamp(size, 1, 50),
+                Sort.by("createdAt", "id").descending());
+
+        Page<Order> orders = status == null
+                ? orderRepository.findAll(pageRequest)
+                : orderRepository.findByStatus(status, pageRequest);
+        return PageResponse.from(orders.map(OrderResponse::from));
+    }
+
+    // for the admin: PLACED -> SHIPPED -> DELIVERED, or PLACED -> CANCELED
+    @Transactional
+    public OrderResponse changeStatus(Long id, OrderStatus newStatus) {
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Order " + id + " not found"));
+
+        boolean allowed = switch (order.getStatus()) {
+            case PLACED -> newStatus == OrderStatus.SHIPPED || newStatus == OrderStatus.CANCELED;
+            case SHIPPED -> newStatus == OrderStatus.DELIVERED;
+            case DELIVERED, CANCELED -> false;     // finished, nothing changes anymore
+        };
+        if (!allowed) {
+            throw new BadRequestException("An order that is " + order.getStatus() + " can't become " + newStatus);
+        }
+
+        if (newStatus == OrderStatus.CANCELED) {
+            putBackInStock(order);
+        }
+        order.setStatus(newStatus);
+        return OrderResponse.from(order);
+    }
+
+    private void putBackInStock(Order order) {
         for (OrderItem item : order.getItems()) {
             Product product = item.getProduct();
             product.setStock(product.getStock() + item.getQuantity());
         }
-        order.setStatus(OrderStatus.CANCELED);
-        return OrderResponse.from(order);
     }
 
     // someone else's order gives 404, exactly like one that doesnt exist
