@@ -5,8 +5,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import ro.alexandru.marketplace.entity.User;
-import ro.alexandru.marketplace.repository.UserRepository;
+import ro.alexandru.marketplace.entity.User.User;
+import ro.alexandru.marketplace.repository.User.UserRepository;
 
 @Service
 @RequiredArgsConstructor

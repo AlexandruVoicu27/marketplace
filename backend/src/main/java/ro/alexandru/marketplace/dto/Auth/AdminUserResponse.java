@@ -1,7 +1,7 @@
 package ro.alexandru.marketplace.dto.Auth;
 
-import ro.alexandru.marketplace.entity.Role;
-import ro.alexandru.marketplace.entity.User;
+import ro.alexandru.marketplace.entity.User.Role;
+import ro.alexandru.marketplace.entity.User.User;
 
 import java.time.LocalDateTime;
 

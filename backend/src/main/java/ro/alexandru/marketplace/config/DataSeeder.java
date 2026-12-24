@@ -6,9 +6,9 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-import ro.alexandru.marketplace.entity.Role;
-import ro.alexandru.marketplace.entity.User;
-import ro.alexandru.marketplace.repository.UserRepository;
+import ro.alexandru.marketplace.entity.User.Role;
+import ro.alexandru.marketplace.entity.User.User;
+import ro.alexandru.marketplace.repository.User.UserRepository;
 
 @Component
 @RequiredArgsConstructor
@@ -32,6 +32,7 @@ public class DataSeeder implements CommandLineRunner {
         admin.setPassword(passwordEncoder.encode(adminPassword));   // stored hashed, never plain
         admin.setFullName("Administrator");
         admin.setRole(Role.ADMIN);
+        admin.setEmailVerified(true);     // this address doesnt really exist
         userRepository.save(admin);
     }
 }

@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
-import ro.alexandru.marketplace.entity.User;
+import ro.alexandru.marketplace.entity.User.User;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

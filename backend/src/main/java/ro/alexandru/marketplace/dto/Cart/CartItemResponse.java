@@ -1,7 +1,7 @@
 package ro.alexandru.marketplace.dto.Cart;
 
 import ro.alexandru.marketplace.entity.Cart.CartItem;
-import ro.alexandru.marketplace.entity.Product;
+import ro.alexandru.marketplace.entity.Product.Product;
 
 import java.math.BigDecimal;
 

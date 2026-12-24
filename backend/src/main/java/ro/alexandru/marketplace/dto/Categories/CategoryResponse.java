@@ -1,6 +1,6 @@
 package ro.alexandru.marketplace.dto.Categories;
 
-import ro.alexandru.marketplace.entity.Category;
+import ro.alexandru.marketplace.entity.Category.Category;
 
 public record CategoryResponse(
         Long id,

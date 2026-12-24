@@ -1,7 +1,7 @@
 package ro.alexandru.marketplace.cache;
 
-import ro.alexandru.marketplace.entity.Role;
-import ro.alexandru.marketplace.entity.User;
+import ro.alexandru.marketplace.entity.User.Role;
+import ro.alexandru.marketplace.entity.User.User;
 
 // the few facts about a user that every request needs; small, can't change, safe to keep in memory
 public record CachedUser(

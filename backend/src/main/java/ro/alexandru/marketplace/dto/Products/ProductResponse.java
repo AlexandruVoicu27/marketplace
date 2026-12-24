@@ -1,6 +1,6 @@
 package ro.alexandru.marketplace.dto.Products;
 
-import ro.alexandru.marketplace.entity.Product;
+import ro.alexandru.marketplace.entity.Product.Product;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

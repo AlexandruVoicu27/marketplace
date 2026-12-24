@@ -4,6 +4,7 @@ import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.mail.MailException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -85,6 +86,12 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleConcurrency(ConcurrencyFailureException ex) {
         // two requests changed the same product at the same moment (see @Version on Product)
         return ErrorResponse.of(409, "Someone else changed this at the same time, please try again");
+    }
+
+    @ExceptionHandler(MailException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public ErrorResponse handleMail(MailException ex) {
+        return ErrorResponse.of(503, "We couldn't send the email, please try again later");
     }
 
 }

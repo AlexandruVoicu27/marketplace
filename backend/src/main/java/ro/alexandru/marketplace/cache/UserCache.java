@@ -4,9 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
-import ro.alexandru.marketplace.entity.User;
+import ro.alexandru.marketplace.entity.User.User;
 import ro.alexandru.marketplace.exceptions.ForbiddenException;
-import ro.alexandru.marketplace.repository.UserRepository;
+import ro.alexandru.marketplace.repository.User.UserRepository;
 
 @Component
 @RequiredArgsConstructor
