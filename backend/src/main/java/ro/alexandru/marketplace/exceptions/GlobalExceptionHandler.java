@@ -1,5 +1,6 @@
 package ro.alexandru.marketplace.exceptions;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -12,10 +13,14 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import ro.alexandru.marketplace.dto.Errors.ErrorResponse;
 
 import java.util.stream.Collectors;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -88,9 +93,24 @@ public class GlobalExceptionHandler {
         return ErrorResponse.of(409, "Someone else changed this at the same time, please try again");
     }
 
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleTooLarge(MaxUploadSizeExceededException ex) {
+        // see spring.servlet.multipart in application.properties
+        return ErrorResponse.of(400, "The photo can have at most 5 MB");
+    }
+
+    @ExceptionHandler({MultipartException.class, MissingServletRequestPartException.class})
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleNoFile(Exception ex) {
+        return ErrorResponse.of(400, "Send the photo as form-data, with the key \"file\"");
+    }
+
     @ExceptionHandler(MailException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public ErrorResponse handleMail(MailException ex) {
+        // the user sees only a short message; the real reason is in the console
+        log.warn("Email not sent: {}", ex.getMessage());
         return ErrorResponse.of(503, "We couldn't send the email, please try again later");
     }
 

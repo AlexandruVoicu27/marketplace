@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()                // let Spring show real errors
                         .requestMatchers("/api/auth/me").authenticated()      // must come BEFORE /api/auth/**
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**", "/api/images/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/seller/**").hasRole("SELLER")
                         .requestMatchers("/api/cart/**", "/api/orders/**").hasAnyRole("BUYER","SELLER") //So that the buyer and the seller can buy as well

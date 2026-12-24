@@ -31,8 +31,10 @@ public record AddressRequest(
 
         @NotBlank(message = "Number is required")
         @Size(max = 10, message = "Number can have at most 10 characters")
+        @Pattern(regexp = "[0-9]{1,4}([-/ ]?([A-Za-z]|bis|[0-9]{1,4}))?", message = "Number must start with a digit, for example 12 or 12A")
         String number,
 
+        
         // optional from here
         @Size(max = 10, message = "Building can have at most 10 characters")
         String building,
