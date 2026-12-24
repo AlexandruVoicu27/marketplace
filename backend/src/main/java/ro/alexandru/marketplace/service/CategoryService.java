@@ -1,6 +1,8 @@
 package ro.alexandru.marketplace.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.alexandru.marketplace.dto.Categories.CategoryRequest;
@@ -10,7 +12,6 @@ import ro.alexandru.marketplace.exceptions.BadRequestException;
 import ro.alexandru.marketplace.exceptions.NotFoundException;
 import ro.alexandru.marketplace.repository.CategoryRepository;
 import ro.alexandru.marketplace.repository.ProductRepository;
-
 import java.util.List;
 
 @Service
@@ -20,6 +21,8 @@ public class CategoryService {
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
 
+    // 1st call: runs the query and remembers the list; next calls: straight from memory
+    @Cacheable("categories")
     @Transactional(readOnly = true)     //anything that is done to the database is counted as 1
     public List<CategoryResponse> getAll() {
         return categoryRepository.findAll().stream()
@@ -27,11 +30,14 @@ public class CategoryService {
                 .toList();
     }
 
+    @Cacheable("categories")
     @Transactional(readOnly = true)
     public CategoryResponse getById(Long id)
     {
         return CategoryResponse.from(findOrThrow(id));
     }
+
+    @CacheEvict(value = "categories", allEntries = true)
     @Transactional
     public CategoryResponse create(CategoryRequest request) {
         if (categoryRepository.existsByName(request.name())) {
@@ -45,6 +51,7 @@ public class CategoryService {
         return CategoryResponse.from(categoryRepository.save(category));
     }
 
+    @CacheEvict(value = "categories", allEntries = true)
     @Transactional
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = findOrThrow(id);
@@ -59,6 +66,7 @@ public class CategoryService {
         return CategoryResponse.from(category);   // no save() needed: the transaction saves the change
     }
 
+    @CacheEvict(value = "categories", allEntries = true)
     @Transactional
     public void delete(Long id) {
         Category category = findOrThrow(id);
